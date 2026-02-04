@@ -1,127 +1,105 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code, Terminal, Layers, Wrench } from "lucide-react";
+import { Smartphone, Globe, Brain, ArrowUpRight } from "lucide-react";
 
-const skillCategories = [
+const domains = [
   {
-    title: "Language",
-    icon: <Terminal className="h-6 w-6" />,
-    skills: ["Java", "C++", "Kotlin", "Python"],
+    title: "Android Development",
+    description: "Specializing in the Android ecosystem to create fluid, native experiences that users love.",
+    icon: <Smartphone className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["Java", "Kotlin", "Jetpack Compose", "Retrofit", "Material 3"],
+    color: "bg-sage-light/10"
   },
   {
-    title: "Frontend-Web & App",
-    icon: <Layers className="h-6 w-6" />,
-    skills: [
-      "XML",
-      "Jetpack Compose",
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
+    title: "Web Engineering",
+    description: "Architecting high-performance web applications with a focus on speed, SEO, and accessibility.",
+    icon: <Globe className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "App Router"],
+    color: "bg-blue-50/50"
   },
   {
-    title: "Backend",
-    icon: <Code className="h-6 w-6" />,
-    skills: ["Node.js", "Express", "PostgreSQL", "MongoDB", "REST APIs"],
-  },
-  {
-    title: "Tools & Others",
-    icon: <Wrench className="h-6 w-6" />,
-    skills: ["Git", "Docker", "AWS", "Figma", "Jest", "Webpack"],
+    title: "AI Integration",
+    description: "Building the next generation of software by integrating LLMs and intelligent automation.",
+    icon: <Brain className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["OpenAI", "Hugging Face", "NLP", "Prompt Engineering", "Voice AI"],
+    color: "bg-purple-50/50"
   },
 ];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 px-6 bg-gradient-to-b from-background/50 to-background relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-40 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-40 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="space-y-16">
-          
-          {/* Section Header */}
-          <div className="text-center">
+    <section id="services" className="py-32 px-8 lg:px-12 bg-[#F2F2EB] text-black border-t border-black/5">
+      <div className="max-w-7xl mx-auto space-y-24">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
+          <div className="space-y-6">
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-block">
-              <h2 className="text-4xl lg:text-5xl font-bold text-balance relative inline-block">
-                Skills
-                <motion.div 
-                  initial={{ width: 0 }}
-                  whileInView={{ width: "100%" }}
-                  transition={{ delay: 0.3, duration: 0.8 }}
-                  className="h-1 bg-primary rounded-full mt-2 absolute bottom-0 left-0" 
-                />
-              </h2>
+              viewport={{ once: true }}
+              className="flex items-center gap-4"
+            >
+              <div className="h-[2px] w-12 bg-[#7D8161]" />
+              <span className="text-[10px] uppercase font-black tracking-[0.4em] text-[#7D8161]">Expertise</span>
             </motion.div>
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto mt-6">
-              Technologies and tools I use to bring ideas to life
-            </motion.p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-[12vw] lg:text-[8vw] font-black tracking-tighter leading-[0.85] uppercase font-serif"
+            >
+              Domain <br />
+              <span className="text-[#7D8161]">Expertise</span>
+            </motion.h2>
           </div>
+        </div>
 
-          {/* Skills Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {skillCategories.map((category, categoryIndex) => (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: categoryIndex * 0.15 }}
-                viewport={{ once: true }}
-                className="bg-card/40 backdrop-blur-sm rounded-xl border border-border/50 p-6 shadow-lg">
-                
-                {/* Category Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="bg-primary/10 p-3 rounded-full text-primary">
-                    {category.icon}
+        {/* Domains Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {domains.map((domain, index) => (
+            <motion.div 
+              key={domain.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative p-10 rounded-[3rem] bg-white border border-neutral-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden"
+            >
+              <div className="relative z-10 space-y-12">
+                <div className="flex justify-between items-start">
+                  <div className="p-5 rounded-2xl bg-[#7D8161]/5 border border-[#7D8161]/10 group-hover:bg-[#7D8161] group-hover:text-white transition-colors duration-500">
+                    {domain.icon}
                   </div>
-                  <h3 className="text-xl font-semibold">
-                    {category.title}
-                  </h3>
                 </div>
-                
-                {/* Skills */}
-                <div className="grid grid-cols-2 gap-3">
-                  {category.skills.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: categoryIndex * 0.1 + skillIndex * 0.05,
-                      }}
-                      viewport={{ once: true }}
-                      whileHover={{ 
-                        scale: 1.05,
-                        backgroundColor: "var(--primary-50)",
-                        borderColor: "var(--primary-200)"
-                      }}
-                      className="bg-card/70 border border-border/60 rounded-lg p-3 text-center hover:shadow-md transition-all duration-300">
-                      <span className="font-medium">{skill}</span>
-                    </motion.div>
-                  ))}
+
+                <div className="space-y-4">
+                  <h3 className="text-3xl font-black tracking-tight">{domain.title}</h3>
+                  <p className="text-neutral-500 font-medium leading-relaxed">
+                    {domain.description}
+                  </p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+
+                <div className="pt-8 border-t border-neutral-100">
+                  <p className="text-[10px] uppercase font-black tracking-widest text-[#7D8161] mb-6">Expertise Stack</p>
+                  <div className="flex flex-wrap gap-2">
+                    {domain.skills.map((skill) => (
+                      <span 
+                        key={skill} 
+                        className="px-5 py-2 rounded-xl bg-neutral-50 border border-neutral-100 text-[10px] font-black uppercase tracking-widest text-neutral-400 group-hover:border-[#7D8161]/20 group-hover:text-[#7D8161] transition-all"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
+
+

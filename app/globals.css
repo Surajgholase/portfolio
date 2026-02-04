@@ -1,83 +1,63 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+
 
 :root {
-  /* Updated theme to match sophisticated dark portfolio aesthetic */
-  --background: oklch(0.08 0.02 240);
-  --foreground: oklch(0.95 0.01 240);
-  --card: oklch(0.12 0.02 240);
-  --card-foreground: oklch(0.95 0.01 240);
-  --popover: oklch(0.12 0.02 240);
-  --popover-foreground: oklch(0.95 0.01 240);
-  --primary: oklch(0.7 0.15 200);
-  --primary-foreground: oklch(0.08 0.02 240);
-  --secondary: oklch(0.18 0.02 240);
-  --secondary-foreground: oklch(0.95 0.01 240);
-  --muted: oklch(0.15 0.02 240);
-  --muted-foreground: oklch(0.6 0.01 240);
-  --accent: oklch(0.65 0.18 160);
-  --accent-foreground: oklch(0.08 0.02 240);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.2 0.02 240);
-  --input: oklch(0.15 0.02 240);
-  --ring: oklch(0.7 0.15 200);
-  --chart-1: oklch(0.7 0.15 200);
-  --chart-2: oklch(0.65 0.18 160);
-  --chart-3: oklch(0.6 0.2 280);
-  --chart-4: oklch(0.75 0.12 40);
-  --chart-5: oklch(0.8 0.1 320);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.12 0.02 240);
-  --sidebar-foreground: oklch(0.95 0.01 240);
-  --sidebar-primary: oklch(0.7 0.15 200);
-  --sidebar-primary-foreground: oklch(0.08 0.02 240);
-  --sidebar-accent: oklch(0.18 0.02 240);
-  --sidebar-accent-foreground: oklch(0.95 0.01 240);
-  --sidebar-border: oklch(0.2 0.02 240);
-  --sidebar-ring: oklch(0.7 0.15 200);
+  --background: oklch(0.98 0.01 90);
+  --foreground: oklch(0.2 0.02 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 90);
+  --primary: oklch(0.6 0.05 100);
+  /* Sage Green Primary */
+  --primary-foreground: oklch(0.98 0.01 90);
+  --secondary: oklch(0.9 0.03 100);
+  --secondary-foreground: oklch(0.2 0.02 90);
+  --muted: oklch(0.95 0.02 90);
+  --muted-foreground: oklch(0.4 0.02 90);
+  --accent: oklch(0.85 0.08 95);
+  --accent-foreground: oklch(0.2 0.02 90);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.85 0.02 90);
+  --input: oklch(0.9 0.02 90);
+  --ring: oklch(0.6 0.05 100);
+  --radius: 0.75rem;
+
+  /* Specific Sage Green Hex for utility */
+  --sage-main: #7D8161;
+  --sage-light: #9DA185;
+  --sage-dark: #5D6141;
+  --sage-background: #F2F2EB;
 }
 
 .dark {
-  --background: oklch(0.08 0.02 240);
-  --foreground: oklch(0.95 0.01 240);
-  --card: oklch(0.12 0.02 240);
-  --card-foreground: oklch(0.95 0.01 240);
-  --popover: oklch(0.12 0.02 240);
-  --popover-foreground: oklch(0.95 0.01 240);
-  --primary: oklch(0.7 0.15 200);
-  --primary-foreground: oklch(0.08 0.02 240);
-  --secondary: oklch(0.18 0.02 240);
-  --secondary-foreground: oklch(0.95 0.01 240);
-  --muted: oklch(0.15 0.02 240);
-  --muted-foreground: oklch(0.6 0.01 240);
-  --accent: oklch(0.65 0.18 160);
-  --accent-foreground: oklch(0.08 0.02 240);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.2 0.02 240);
-  --input: oklch(0.15 0.02 240);
-  --ring: oklch(0.7 0.15 200);
-  --chart-1: oklch(0.7 0.15 200);
-  --chart-2: oklch(0.65 0.18 160);
-  --chart-3: oklch(0.6 0.2 280);
-  --chart-4: oklch(0.75 0.12 40);
-  --chart-5: oklch(0.8 0.1 320);
-  --sidebar: oklch(0.12 0.02 240);
-  --sidebar-foreground: oklch(0.95 0.01 240);
-  --sidebar-primary: oklch(0.7 0.15 200);
-  --sidebar-primary-foreground: oklch(0.08 0.02 240);
-  --sidebar-accent: oklch(0.18 0.02 240);
-  --sidebar-accent-foreground: oklch(0.95 0.01 240);
-  --sidebar-border: oklch(0.2 0.02 240);
-  --sidebar-ring: oklch(0.7 0.15 200);
+  --background: oklch(0.25 0.02 100);
+  --foreground: oklch(0.95 0.01 100);
+  --card: oklch(0.3 0.02 100);
+  --card-foreground: oklch(0.95 0.01 100);
+  --popover: oklch(0.3 0.02 100);
+  --popover-foreground: oklch(0.95 0.01 100);
+  --primary: oklch(0.7 0.05 100);
+  --primary-foreground: oklch(0.25 0.02 100);
+  --secondary: oklch(0.35 0.02 100);
+  --secondary-foreground: oklch(0.95 0.01 100);
+  --muted: oklch(0.35 0.02 100);
+  --muted-foreground: oklch(0.7 0.02 100);
+  --accent: oklch(0.4 0.05 100);
+  --accent-foreground: oklch(0.95 0.01 100);
+  --border: oklch(0.4 0.02 100);
+  --input: oklch(0.4 0.02 100);
+  --ring: oklch(0.7 0.05 100);
 }
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-sans: var(--font-outfit), "Inter", sans-serif;
+  --font-serif: var(--font-syne), "Syne", serif;
+  --font-mono: "Geist Mono", monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -97,39 +77,34 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-sage-main: var(--sage-main);
+  --color-sage-light: var(--sage-light);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-background: var(--sage-background);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
+    border-color: var(--border);
   }
 
-  /* Added smooth scrolling for single-page navigation */
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar styling */
   ::-webkit-scrollbar {
     width: 6px;
   }

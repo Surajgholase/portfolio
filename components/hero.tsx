@@ -1,310 +1,193 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Github, Linkedin, Mail, Sparkles, Terminal } from "lucide-react";
-import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
+import { ArrowRight, Info, ExternalLink } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
-// Static version for server-side rendering
-const StaticHero = () => (
-  <section className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-    <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-      {/* Content Section */}
-      <div className="space-y-8">
-        {/* Header */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="bg-primary/10 p-2 rounded-full text-primary">
-              <Terminal size={20} />
-            </div>
-            <div className="bg-primary/10 p-2 rounded-full text-primary">
-              <Code size={20} />
-            </div>
-            <div className="bg-primary/10 p-2 rounded-full text-primary">
-              <Sparkles size={20} />
-            </div>
-          </div>
-          
-          <h1 className="text-5xl lg:text-7xl font-bold text-balance relative">
-            Janba Gholase
-            <span className="absolute -bottom-2 left-0 h-1 w-24 bg-primary rounded-full"></span>
-          </h1>
-          
-          <p className="text-xl lg:text-2xl text-muted-foreground font-light">
-            Aspiring Developer
-          </p>
-        </div>
+const Header = () => (
+  <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 lg:px-16 py-8 bg-transparent">
+    <motion.div 
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/50 backdrop-blur-md hover:bg-white hover:text-[#7D8161] transition-all cursor-pointer group"
+    >
+      <Info className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+    </motion.div>
 
-        {/* Description */}
-        <div className="relative">
-          <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary/80 to-primary/0 rounded-full"></div>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-lg pl-4">
-            Passionate about Android Development, Web Technologies, and
-            AI-powered solutions. Currently in my third year of BCA, building
-            innovative projects and expanding my technical expertise with modern
-            technologies.
-          </p>
-        </div>
+    <motion.div 
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex gap-6 lg:gap-10 items-center bg-white/10 backdrop-blur-2xl px-8 py-3 rounded-full border border-white/10 shadow-2xl"
+    >
+      {["About", "Work", "Service", "Contact"].map((item) => (
+        <a 
+          key={item}
+          href={`#${item.toLowerCase()}`} 
+          className="text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-white transition-colors relative group"
+        >
+          {item}
+          <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all group-hover:w-full" />
+        </a>
+      ))}
+    </motion.div>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary hover:bg-primary/90 rounded-xl group relative overflow-hidden">
-            <a href="#projects" className="flex items-center gap-2 px-6">
-              <span>View My Work</span>
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </a>
-          </Button>
-          <Button 
-            asChild 
-            variant="outline" 
-            size="lg"
-            className="rounded-xl border-primary/20 hover:bg-primary/5 hover:border-primary/30 transition-all">
-            <a href="#contact">Get In Touch</a>
-          </Button>
-        </div>
-
-        {/* Social Links */}
-        <div className="flex items-center gap-5 pt-4">
-          <a
-            href="https://github.com/Surajgholase"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="GitHub Profile">
-            <Github size={22} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/janba-gholase5"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="LinkedIn Profile">
-            <Linkedin size={22} />
-          </a>
-          <a
-            href="mailto:surajgholase41@gmail.com"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="Email Contact">
-            <Mail size={22} />
-          </a>
-        </div>
-      </div>
-
-      {/* Image Section */}
-      <div className="relative">
-        <div className="relative w-full h-full max-w-md mx-auto">
-          {/* Profile Image with Frame */}
-          <div className="relative z-10 rounded-2xl overflow-hidden border-4 border-background shadow-2xl bg-gradient-to-br from-primary/20 to-background p-1">
-            <div className="rounded-xl overflow-hidden relative z-10">
-              <img
-                src="/profile_photo.png"
-                alt="Janba Gholase"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            
-            {/* Corner Accent */}
-            <div className="absolute top-0 right-0 w-8 h-8">
-              <div className="absolute top-0 right-0 w-4 h-1 bg-primary rounded-full"></div>
-              <div className="absolute top-0 right-0 w-1 h-4 bg-primary rounded-full"></div>
-            </div>
-            <div className="absolute bottom-0 left-0 w-8 h-8">
-              <div className="absolute bottom-0 left-0 w-4 h-1 bg-primary rounded-full"></div>
-              <div className="absolute bottom-0 left-0 w-1 h-4 bg-primary rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-// Animated version for client-side rendering
-const AnimatedHero = () => (
-  <section className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-    {/* Background Elements */}
-    <div className="absolute top-20 right-[20%] w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-    <div className="absolute bottom-20 left-[10%] w-72 h-72 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-    <div className="absolute top-[40%] left-[5%] w-2 h-2 bg-primary rounded-full"></div>
-    <div className="absolute top-[30%] right-[15%] w-3 h-3 bg-primary rounded-full"></div>
-    <div className="absolute bottom-[25%] left-[25%] w-2 h-2 bg-primary rounded-full"></div>
-    
-    <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-      {/* Content Section */}
-      <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="space-y-8">
-        {/* Header */}
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 mb-4">
-            <motion.div 
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-primary/10 p-2 rounded-full text-primary">
-              <Terminal size={20} />
-            </motion.div>
-            <motion.div 
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-primary/10 p-2 rounded-full text-primary">
-              <Code size={20} />
-            </motion.div>
-            <motion.div 
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-primary/10 p-2 rounded-full text-primary">
-              <Sparkles size={20} />
-            </motion.div>
-          </div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl lg:text-7xl font-bold text-balance relative">
-            Janba Gholase
-            <span className="absolute -bottom-2 left-0 h-1 w-24 bg-primary rounded-full"></span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl lg:text-2xl text-muted-foreground font-light">
-            Aspiring Developer
-          </motion.p>
-        </div>
-
-        {/* Description */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="relative">
-          <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary/80 to-primary/0 rounded-full"></div>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-lg pl-4">
-            Passionate about Android Development, Web Technologies, and
-            AI-powered solutions. Currently in my third year of BCA, building
-            innovative projects and expanding my technical expertise with modern
-            technologies.
-          </p>
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary hover:bg-primary/90 rounded-xl group relative overflow-hidden">
-            <a href="#projects" className="flex items-center gap-2 px-6">
-              <span>View My Work</span>
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              <span className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/0 via-primary/30 to-primary/0 opacity-0 group-hover:opacity-100 blur-xl transition-opacity"></span>
-            </a>
-          </Button>
-          <Button 
-            asChild 
-            variant="outline" 
-            size="lg"
-            className="rounded-xl border-primary/20 hover:bg-primary/5 hover:border-primary/30 transition-all">
-            <a href="#contact">Get In Touch</a>
-          </Button>
-        </motion.div>
-
-        {/* Social Links */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="flex items-center gap-5 pt-4">
-          <a
-            href="https://github.com/Surajgholase"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="GitHub Profile">
-            <Github size={22} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/janba-gholase5"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="LinkedIn Profile">
-            <Linkedin size={22} />
-          </a>
-          <a
-            href="mailto:surajgholase41@gmail.com"
-            className="text-muted-foreground hover:text-primary transition-all hover:scale-110"
-            aria-label="Email Contact">
-            <Mail size={22} />
-          </a>
-        </motion.div>
-      </motion.div>
-
-      {/* Image Section */}
-      <motion.div
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="relative">
-        <div className="relative w-full h-full max-w-md mx-auto">
-          {/* Profile Image with Frame */}
-          <div className="relative z-10 rounded-2xl overflow-hidden border-4 border-background shadow-2xl bg-gradient-to-br from-primary/20 to-background p-1">
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 to-transparent z-0"></div>
-            <div className="rounded-xl overflow-hidden relative z-10">
-              <img
-                src="/profile_photo.png"
-                alt="Janba Gholase"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            
-            {/* Corner Accent */}
-            <div className="absolute top-0 right-0 w-8 h-8">
-              <div className="absolute top-0 right-0 w-4 h-1 bg-primary rounded-full"></div>
-              <div className="absolute top-0 right-0 w-1 h-4 bg-primary rounded-full"></div>
-            </div>
-            <div className="absolute bottom-0 left-0 w-8 h-8">
-              <div className="absolute bottom-0 left-0 w-4 h-1 bg-primary rounded-full"></div>
-              <div className="absolute bottom-0 left-0 w-1 h-4 bg-primary rounded-full"></div>
-            </div>
-          </div>
-
-          {/* Decorative Elements */}
-          <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/10 rounded-full blur-xl" />
-          <div className="absolute -bottom-4 -left-4 w-40 h-40 bg-primary/10 rounded-full blur-xl" />
-          
-          {/* Tech Dots */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1, duration: 0.5 }}
-            className="absolute -right-6 top-1/4 bg-primary/80 w-3 h-3 rounded-full" 
-          />
-          <motion.div 
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.2, duration: 0.5 }}
-            className="absolute -left-4 bottom-1/3 bg-primary/80 w-2 h-2 rounded-full" 
-          />
-        </div>
-      </motion.div>
-    </div>
-  </section>
+    {/* <motion.div 
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      className="flex items-center gap-3"
+    >
+       <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60"></span>
+    </motion.div> */}
+  </header>
 );
 
 export function Hero() {
   const [isMounted, setIsMounted] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   
+  // Mouse parallax setup
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { damping: 25, stiffness: 150 };
+  const dx = useSpring(useTransform(mouseX, [-0.5, 0.5], [-30, 30]), springConfig);
+  const dy = useSpring(useTransform(mouseY, [-0.5, 0.5], [-30, 30]), springConfig);
+  const imgX = useSpring(useTransform(dx, [-30, 30], [-10, 10]), springConfig);
+
   useEffect(() => {
     setIsMounted(true);
+    const handleMouseMove = (e: MouseEvent) => {
+      const { clientX, clientY } = e;
+      const { innerWidth, innerHeight } = window;
+      mouseX.set((clientX / innerWidth) - 0.5);
+      mouseY.set((clientY / innerHeight) - 0.5);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
-  
-  // Use static version for server-side rendering and animated version for client-side
-  return isMounted ? <AnimatedHero /> : <StaticHero />;
+
+  if (!isMounted) return null;
+
+  return (
+    <section ref={containerRef} className="relative min-h-[110vh] bg-[#7D8161] flex flex-col items-center overflow-hidden pt-32 selection:bg-white selection:text-[#7D8161]">
+      {/* Premium Texture Overlay */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      
+      <Header />
+      
+      {/* Parallax Background Text */}
+      <div className="absolute top-[10%] w-full flex justify-center pointer-events-none select-none overflow-hidden z-0">
+        <motion.h1 
+          style={{ x: dx, y: dy }}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-[35vw] font-black text-white/[0.07] leading-none tracking-tighter font-serif"
+        >
+          JANBA
+        </motion.h1>
+      </div>
+
+      <div className="relative z-10 w-full max-w-7xl px-8 lg:px-16 grid grid-cols-12 gap-4 mt-20">
+        {/* Left Side Labels */}
+        <div className="col-span-12 lg:col-span-3 space-y-24 pt-24 order-2 lg:order-1">
+          {[
+            { label: "Identity", val: "Janba Gholase", sub: "Creative Developer" },
+            { label: "Specialization", val: "Full Stack", sub: "AI Integration" }
+          ].map((item, i) => (
+            <motion.div 
+              key={item.label}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8 + (i * 0.2), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-2"
+            >
+              <p className="text-[9px] uppercase font-black tracking-[0.4em] text-white/40">{item.label}</p>
+              <div className="space-y-0 text-white uppercase italic">
+                <p className="text-xl font-black leading-none">{item.val}</p>
+                <p className="text-[11px] font-bold tracking-widest text-[#F2F2EB]/60 ml-[2px]">{item.sub}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Center Portrait with Interactive Tilt */}
+        <div className="col-span-12 lg:col-span-6 flex flex-col items-center order-1 lg:order-2">
+          <motion.div 
+            initial={{ opacity: 0, y: 50, rotateY: 20 }}
+            animate={{ opacity: 1, y: 0, rotateY: 0 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full max-w-[480px] aspect-[4/5] rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.4)] border border-white/10 group"
+          >
+            <motion.img
+              src="/IMG_8119-removebg-preview.png"
+              alt="Janba Gholase"
+              style={{ x: imgX, scale: 1.05 }}
+              className="w-full h-full object-cover"
+            />
+            
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+            
+            {/* Elevated QR Code Container */}
+            <motion.div 
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              className="absolute top-10 right-10 z-20 bg-white/95 backdrop-blur-xl p-2.5 rounded-3xl shadow-2xl border border-white/20"
+            >
+              <img src="/qr-code.png" alt="QR" className="w-12 h-12 grayscale group-hover:grayscale-0 transition-all duration-500" />
+            </motion.div>
+
+            {/* View Projects Floating Badge */}
+            {/* <motion.div 
+              whileHover={{ scale: 1.05 }}
+              className="absolute bottom-10 left-10 z-20"
+            >
+               <a href="#projects" className="flex items-center gap-3 bg-white text-black px-6 py-3 rounded-full font-black text-[10px] uppercase tracking-widest shadow-2xl hover:bg-[#7D8161] hover:text-white transition-colors group/btn">
+                  View Works
+                  <ExternalLink className="w-3 h-3 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+               </a>
+            </motion.div> */}
+          </motion.div>
+        </div>
+
+        {/* Right Side Labels */}
+        <div className="col-span-12 lg:col-span-3 space-y-24 pt-24 text-left lg:text-right order-3">
+          {[
+            { label: "Tenure", val: "Since 2023", sub: "Based in India" },
+            { label: "Status", val: "Active Build", sub: "Next.js & AI" }
+          ].map((item, i) => (
+            <motion.div 
+              key={item.label}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8 + (i * 0.2), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-2"
+            >
+              <p className="text-[9px] uppercase font-black tracking-[0.4em] text-white/40">{item.label}</p>
+              <div className="space-y-0 text-white uppercase italic">
+                <p className="text-xl font-black leading-none">{item.val}</p>
+                <p className="text-[11px] font-bold tracking-widest text-[#F2F2EB]/60 mr-[2px]">{item.sub}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Cinematic Tagline */}
+      <div className="w-full max-w-5xl px-8 lg:px-16 mt-20 mb-32 z-10 text-center">
+        <motion.h2 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-white text-4xl lg:text-6xl font-black tracking-tighter leading-tight"
+        >
+          Engineering <span className="text-white/40">Intelligent</span> Systems <br />
+          & <span className="italic font-serif">AI</span> Powered Solutions.
+        </motion.h2>
+      </div>
+
+    </section>
+  );
 }
+
+

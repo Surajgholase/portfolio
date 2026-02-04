@@ -1,194 +1,197 @@
 "use client";
 
-import type React from "react";
-
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Github, Linkedin, Twitter } from "lucide-react";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Send, MapPin, Copy, Check } from "lucide-react";
 
 export function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [copied, setCopied] = useState(false);
+  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
+  const copyEmail = () => {
+    navigator.clipboard.writeText("surajgholase41@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    setSubmitted(true);
+    setFormState({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
-    <section id="contact" className="py-20 px-6 bg-card/30">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="space-y-12">
-          <div className="space-y-4 text-center">
-            <h2 className="text-4xl lg:text-5xl font-bold text-balance">
-              Get In Touch
-            </h2>
-            <div className="w-20 h-1 bg-primary rounded-full mx-auto" />
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              I'm always interested in new opportunities and collaborations.
-              Let's discuss how we can work together.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12">
+    <footer id="contact" className="relative bg-[#7D8161] text-white overflow-hidden pt-24 pb-12">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
+        {/* Contact Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
+          {/* Left Side: Info */}
+          <div className="space-y-12">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-semibold mb-6">Let's talk</h3>
-                <p className="text-muted-foreground leading-relaxed mb-8">
-                  Whether you have a project in mind, want to collaborate, or
-                  just want to say hello, I'd love to hear from you. Drop me a
-                  message and I'll get back to you as soon as possible.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <Mail className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <p className="text-muted-foreground">
-                      surajgholase41@gmail.com
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <Phone className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Phone</p>
-                    <p className="text-muted-foreground">+91 9322579632</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <MapPin className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <p className="text-muted-foreground">Kolhapur, MH</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6">
-                <h4 className="font-medium mb-4">Follow me</h4>
-                <div className="flex gap-4">
-                  <a
-                    href="https://github.com/Surajgholase"
-                    className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
-                    <Github size={20} />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/janba-gholase5"
-                    className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
-                    <Linkedin size={20} />
-                  </a>
-                </div>
-              </div>
+              className="space-y-6"
+            >
+              <h2 className="text-5xl lg:text-7xl font-black tracking-tighter leading-none">
+                LET'S BUILD <br />
+                <span className="text-white/40">SOMETHING</span> <br />
+                GREAT.
+              </h2>
+              <p className="text-lg text-white/70 max-w-md font-medium">
+                I'm currently available for freelance work and full-time opportunities. 
+                If you have a project in mind, let's talk.
+              </p>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}>
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-6 bg-card border border-border rounded-lg p-8">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium">
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your name"
-                    required
-                  />
+            <div className="space-y-8">
+              <div className="group cursor-pointer" onClick={copyEmail}>
+                <p className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/40 mb-2">Email Me</p>
+                <div className="flex items-center gap-4">
+                  <span className="text-2xl lg:text-3xl font-bold border-b-2 border-white/20 group-hover:border-white transition-colors">
+                    surajgholase41@gmail.com
+                  </span>
+                  <div className="p-2 bg-white/10 rounded-full group-hover:bg-white group-hover:text-[#7D8161] transition-all">
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  </div>
                 </div>
+              </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium">
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="your.email@example.com"
-                    required
-                  />
+              <div className="grid grid-cols-2 gap-12">
+                <div className="space-y-4">
+                  <p className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/40">Follow</p>
+                  <div className="flex gap-4">
+                    {[
+                      { icon: Github, href: "https://github.com/Surajgholase" },
+                      { icon: Linkedin, href: "https://www.linkedin.com/in/janba-gholase5" },
+                    ].map((social, i) => (
+                      <motion.a
+                        key={i}
+                        href={social.href}
+                        whileHover={{ y: -3 }}
+                        className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#7D8161] transition-all"
+                      >
+                        <social.icon className="w-5 h-5" />
+                      </motion.a>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell me about your project..."
-                    rows={5}
-                    required
-                  />
+                <div className="space-y-4">
+                  <p className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/40">Location</p>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-white/40" />
+                    <p className="text-sm font-bold tracking-wide">Kolhapur, India</p>
+                  </div>
                 </div>
-
-                <Button type="submit" className="w-full">
-                  Send Message
-                </Button>
-              </form>
-            </motion.div>
+              </div>
+            </div>
           </div>
-        </motion.div>
+
+          {/* Right Side: Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-white/5 backdrop-blur-xl rounded-3xl p-8 lg:p-12 border border-white/10"
+          >
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/50 ml-1">Your Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="John Doe"
+                  value={formState.name}
+                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                  className="w-full bg-white/5 border-b border-white/20 py-4 px-2 outline-none focus:border-white transition-colors text-lg"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/50 ml-1">Your Email</label>
+                <input
+                  type="email"
+                  required
+                  placeholder="john@example.com"
+                  value={formState.email}
+                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                  className="w-full bg-white/5 border-b border-white/20 py-4 px-2 outline-none focus:border-white transition-colors text-lg"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-white/50 ml-1">Message</label>
+                <textarea
+                  required
+                  rows={4}
+                  placeholder="Tell me about your project..."
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                  className="w-full bg-white/5 border-b border-white/20 py-4 px-2 outline-none focus:border-white transition-colors text-lg resize-none"
+                />
+              </div>
+
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                disabled={isSubmitting}
+                className={`w-full py-6 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all ${
+                  submitted 
+                    ? "bg-green-500 text-white" 
+                    : "bg-white text-[#7D8161] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
+                }`}
+              >
+                {isSubmitting ? (
+                  <div className="w-6 h-6 border-2 border-[#7D8161] border-t-transparent rounded-full animate-spin" />
+                ) : submitted ? (
+                  <>
+                    <Check className="w-5 h-5" />
+                    Sent Successfully
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-5 h-5" />
+                    Send Message
+                  </>
+                )}
+              </motion.button>
+            </form>
+          </motion.div>
+        </div>
+
+        {/* Massive Typography */}
+        <div className="relative pt-12 border-t border-white/10">
+          {/* <motion.h2 
+            initial={{ opacity: 0, y: 100 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-[22vw] font-black text-center leading-none tracking-tighter select-none opacity-10"
+          >
+            JANBA
+          </motion.h2> */}
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-8 mt-12 text-[10px] uppercase font-black tracking-[0.3em] text-white/40">
+            <div className="flex justify-center lg:justify-start">
+              <p>© 2024 JANBA GHOLASE</p>
+            </div>
+            <div className="flex justify-center" />
+            <div className="flex justify-center lg:justify-end gap-12">
+              <span>DESIGNED BY ME</span>
+              <span>BUILT WITH NEXT.JS</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <motion.footer
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        viewport={{ once: true }}
-        className="mt-20 pt-8 border-t border-border text-center">
-        <p className="text-muted-foreground">
-          © 2025 Janba Gholase. Built with Next.js and Tailwind CSS.
-        </p>
-      </motion.footer>
-    </section>
+      {/* Background decoration */}
+      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] pointer-events-none" />
+    </footer>
   );
 }

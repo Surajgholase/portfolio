@@ -1,136 +1,93 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Download, User, Code, Lightbulb } from "lucide-react";
+import { Download } from "lucide-react";
+
+const stats = [
+  { value: "03+", label: "Years Experience" },
+  { value: "15+", label: "Projects Built" },
+  { value: "20+", label: "Skills Gained" },
+];
 
 export function About() {
   return (
-    <section id="about" className="py-24 px-6 bg-gradient-to-b from-background to-background/50 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="space-y-12">
-          
-          {/* Section Header */}
-          <div className="text-center mb-12">
+    <section id="about" className="py-32 px-8 lg:px-12 bg-[#F2F2EB] text-black overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          {/* Left: Oversized Title */}
+          <div className="lg:col-span-12 mb-12">
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-block">
-              <h2 className="text-4xl lg:text-5xl font-bold text-balance relative inline-block">
-                About
-                <motion.div 
-                  initial={{ width: 0 }}
-                  whileInView={{ width: "100%" }}
-                  transition={{ delay: 0.3, duration: 0.8 }}
-                  className="h-1 bg-primary rounded-full mt-2 absolute bottom-0 left-0" 
-                />
-              </h2>
+              viewport={{ once: true }}
+              className="flex items-center gap-4 mb-6"
+            >
+              <div className="h-[2px] w-12 bg-[#7D8161]" />
+              <span className="text-[10px] uppercase font-black tracking-[0.4em] text-[#7D8161]">Biography</span>
+            </motion.div>
+            <motion.h2 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[12vw] lg:text-[8vw] font-black tracking-tighter leading-[0.85] uppercase font-serif"
+            >
+              Mastering the <br />
+              <span className="text-[#7D8161]">Digital Craft</span>
+            </motion.h2>
+          </div>
+
+          {/* Bottom Grid */}
+          <div className="lg:col-span-5 space-y-8">
+            <motion.p 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="text-2xl lg:text-3xl font-bold tracking-tight leading-tight text-neutral-800"
+            >
+              I bridge complex backend systems with intuitive user interfaces, delivering seamless full-stack and AI-powered experiences.
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <a 
+                href="/janba resume.pdf" 
+                download
+                className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white rounded-full font-black text-xs uppercase tracking-widest hover:bg-[#7D8161] hover:scale-105 transition-all group"
+              >
+                Download Resume
+                <Download className="w-4 h-4 group-hover:-translate-y-1 transition-transform" />
+              </a>
             </motion.div>
           </div>
 
-          {/* Content Container */}
-          <div className="grid lg:grid-cols-5 gap-12 items-start bg-card/40 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-border/50">
-            
-            {/* Text Content - 3 columns */}
-            <div className="lg:col-span-3 space-y-8">
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="flex gap-4 items-start group">
-                <div className="bg-primary/10 p-3 rounded-full group-hover:bg-primary/20 transition-colors duration-300">
-                  <User className="text-primary h-6 w-6 shrink-0" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-medium mb-2">Background</h3>
-                  <p className="text-lg leading-relaxed">
-                    I'm a dedicated third-year BCA student with a passion for
-                    technology and innovation. My journey in computer application
-                    has led me to explore various domains including mobile app
-                    development, web technologies, and artificial intelligence.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="flex gap-4 items-start group">
-                <div className="bg-primary/10 p-3 rounded-full group-hover:bg-primary/20 transition-colors duration-300">
-                  <Lightbulb className="text-primary h-6 w-6 shrink-0" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-medium mb-2">Philosophy</h3>
-                  <p className="text-lg leading-relaxed">
-                    I believe in continuous learning and staying updated with the
-                    latest technological trends. My goal is to create meaningful
-                    solutions that can make a positive impact on people's lives
-                    through technology.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="flex gap-4 items-start group">
-                <div className="bg-primary/10 p-3 rounded-full group-hover:bg-primary/20 transition-colors duration-300">
-                  <Code className="text-primary h-6 w-6 shrink-0" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-medium mb-2">Interests</h3>
-                  <p className="text-lg leading-relaxed">
-                    When I'm not coding, you can find me exploring new frameworks,
-                    contributing to open-source projects, or learning about emerging
-                    technologies in the field of computer science.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Resume Button - 2 columns */}
-            <div className="lg:col-span-2 flex flex-col justify-center items-center space-y-8 h-full">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                className="bg-card p-8 rounded-xl border border-border shadow-xl w-full max-w-xs relative overflow-hidden">
-                {/* Decorative corner accent */}
-                <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/10 rounded-full"></div>
-                
-                <div className="text-center mb-6">
-                  <h3 className="text-xl font-semibold mb-3">My Resume</h3>
-                  <p className="text-sm text-muted-foreground">Download my complete resume to learn more about my skills and experience</p>
-                </div>
-                
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}>
-                  <Button
-                    className="w-full py-6 transition-all duration-300 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg"
-                    asChild>
-                    <a href="/janba resume.pdf" download>
-                      <Download className="mr-2 h-5 w-5" />
-                      Download Resume
-                    </a>
-                  </Button>
-                </motion.div>
-              </motion.div>
-            </div>
+          <div className="lg:col-span-7 space-y-12">
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-col gap-8"
+            >
+              <p className="text-xl text-neutral-600 font-medium leading-relaxed max-w-2xl">
+             As a Full-Stack Developer and AI Engineer, I turn complex ideas into clean, efficient, and intelligent software—from backend logic to AI-driven features.
+              </p>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 pt-12 border-t border-black/5">
+                {stats.map((stat, index) => (
+                  <div key={stat.label} className="space-y-4">
+                    <p className="text-5xl font-black tracking-tighter text-black">{stat.value}</p>
+                    <div className="flex flex-col gap-1">
+                      <p className="text-[9px] uppercase font-black tracking-[0.2em] text-[#7D8161]">{stat.label}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
