@@ -54,7 +54,7 @@ export function About() {
               viewport={{ once: true }}
             >
               <a 
-                href="/janba resume.pdf" 
+                href="/Janba_Gholase_.pdf" 
                 download
                 className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white rounded-full font-black text-xs uppercase tracking-widest hover:bg-[#7D8161] hover:scale-105 transition-all group"
               >

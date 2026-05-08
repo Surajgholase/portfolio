@@ -121,7 +121,7 @@ export function Hero() {
             className="relative w-full max-w-[480px] aspect-[4/5] rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.4)] border border-white/10 group"
           >
             <motion.img
-              src="/IMG_8119-removebg-preview.png"
+              src="/Janba.png"
               alt="Janba Gholase"
               style={{ x: imgX, scale: 1.05 }}
               className="w-full h-full object-cover"

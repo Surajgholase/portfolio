@@ -1,29 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Smartphone, Globe, Brain, ArrowUpRight } from "lucide-react";
+import { Monitor, Server, Database, Cloud, Brain, Code2 } from "lucide-react";
 
 const domains = [
   {
-    title: "Android Development",
-    description: "Specializing in the Android ecosystem to create fluid, native experiences that users love.",
-    icon: <Smartphone className="w-8 h-8 text-[#7D8161]" />,
-    skills: ["Java", "Kotlin", "Jetpack Compose", "Retrofit", "Material 3"],
-    color: "bg-sage-light/10"
+    title: "Frontend Development",
+    description: "Architecting high-performance web applications with a focus on intuitive user interfaces and responsive design.",
+    icon: <Monitor className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Material UI", "HTML5", "CSS3"],
   },
   {
-    title: "Web Engineering",
-    description: "Architecting high-performance web applications with a focus on speed, SEO, and accessibility.",
-    icon: <Globe className="w-8 h-8 text-[#7D8161]" />,
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "App Router"],
-    color: "bg-blue-50/50"
+    title: "Backend Engineering",
+    description: "Building robust, scalable server-side systems, RESTful APIs, and microservices architecture.",
+    icon: <Server className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["Node.js", "Express.js", "Django", "Django REST Framework", "RESTful API", "Microservices"],
+  },
+  {
+    title: "Database Systems",
+    description: "Designing efficient data models and managing both relational and NoSQL database systems.",
+    icon: <Database className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Firebase", "Supabase"],
+  },
+  {
+    title: "Cloud & DevOps",
+    description: "Implementing continuous integration, deployment pipelines, and managing cloud infrastructure.",
+    icon: <Cloud className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["Docker", "Vercel", "Git & GitHub", "CI/CD Pipelines", "Postman", "VS Code"],
   },
   {
     title: "AI Integration",
-    description: "Building the next generation of software by integrating LLMs and intelligent automation.",
+    description: "Building the next generation of software by integrating large language models and intelligent features.",
     icon: <Brain className="w-8 h-8 text-[#7D8161]" />,
-    skills: ["OpenAI", "Hugging Face", "NLP", "Prompt Engineering", "Voice AI"],
-    color: "bg-purple-50/50"
+    skills: ["OpenAI API", "LLM API Integration", "AI-Powered SaaS", "Python"],
+  },
+  {
+    title: "Core & Practices",
+    description: "Applying strong programming fundamentals, secure engineering, and agile methodologies.",
+    icon: <Code2 className="w-8 h-8 text-[#7D8161]" />,
+    skills: ["Java", "TypeScript", "JavaScript (ES6+)", "PHP", "Agile/Scrum", "TDD", "Testing"],
   },
 ];
 
