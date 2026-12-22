@@ -1,193 +1,309 @@
 "use client";
 
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
-import { ArrowRight, Info, ExternalLink } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
-
-const Header = () => (
-  <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 lg:px-16 py-8 bg-transparent">
-    <motion.div 
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/50 backdrop-blur-md hover:bg-white hover:text-[#7D8161] transition-all cursor-pointer group"
-    >
-      <Info className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-    </motion.div>
-
-    <motion.div 
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="flex gap-6 lg:gap-10 items-center bg-white/10 backdrop-blur-2xl px-8 py-3 rounded-full border border-white/10 shadow-2xl"
-    >
-      {["About", "Work", "Service", "Contact"].map((item) => (
-        <a 
-          key={item}
-          href={`#${item.toLowerCase()}`} 
-          className="text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-white transition-colors relative group"
-        >
-          {item}
-          <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all group-hover:w-full" />
-        </a>
-      ))}
-    </motion.div>
-
-    {/* <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      className="flex items-center gap-3"
-    >
-       <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60"></span>
-    </motion.div> */}
-  </header>
-);
+import { motion } from "framer-motion";
+import {
+  ArrowDown,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import {
+  HERO_COUNTERS,
+  MARQUEE_DISCIPLINES,
+  PROFILE,
+} from "@/lib/portfolio-data";
+import {
+  BlurTextReveal,
+  CountUpStat,
+  DualArrow,
+  NUANCE_EASE,
+  TypewriterCycle,
+} from "./motion-primitives";
 
 export function Hero() {
-  const [isMounted, setIsMounted] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  // Mouse parallax setup
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 25, stiffness: 150 };
-  const dx = useSpring(useTransform(mouseX, [-0.5, 0.5], [-30, 30]), springConfig);
-  const dy = useSpring(useTransform(mouseY, [-0.5, 0.5], [-30, 30]), springConfig);
-  const imgX = useSpring(useTransform(dx, [-30, 30], [-10, 10]), springConfig);
-
-  useEffect(() => {
-    setIsMounted(true);
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
-      mouseX.set((clientX / innerWidth) - 0.5);
-      mouseY.set((clientY / innerHeight) - 0.5);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  if (!isMounted) return null;
+  const tickerItems = [...MARQUEE_DISCIPLINES, ...MARQUEE_DISCIPLINES];
 
   return (
-    <section ref={containerRef} className="relative min-h-[110vh] bg-[#7D8161] flex flex-col items-center overflow-hidden pt-32 selection:bg-white selection:text-[#7D8161]">
-      {/* Premium Texture Overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-      
-      <Header />
-      
-      {/* Parallax Background Text */}
-      <div className="absolute top-[10%] w-full flex justify-center pointer-events-none select-none overflow-hidden z-0">
-        <motion.h1 
-          style={{ x: dx, y: dy }}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[35vw] font-black text-white/[0.07] leading-none tracking-tighter font-serif"
-        >
-          JANBA
-        </motion.h1>
-      </div>
+    <section
+      id="home"
+      className="relative pt-16 bg-[#FAF9F5] paper-grain border-b border-[#C6C6C6] overflow-hidden"
+    >
+      {/* Subtle warm editorial wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-[560px] h-[260px] rounded-full blur-[90px] opacity-40"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,182,144,0.6) 0%, rgba(250,249,245,0) 72%)",
+        }}
+      />
 
-      <div className="relative z-10 w-full max-w-7xl px-8 lg:px-16 grid grid-cols-12 gap-4 mt-20">
-        {/* Left Side Labels */}
-        <div className="col-span-12 lg:col-span-3 space-y-24 pt-24 order-2 lg:order-1">
-          {[
-            { label: "Identity", val: "Janba Gholase", sub: "Creative Developer" },
-            { label: "Specialization", val: "Full Stack", sub: "AI Integration" }
-          ].map((item, i) => (
-            <motion.div 
-              key={item.label}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8 + (i * 0.2), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-2"
+      {/* Main 3-column architectural bento container (matching Nuance 49% / 33% / 18%) */}
+      <div className="relative z-10 max-w-[1440px] mx-auto border-x border-[#C6C6C6]/0 xl:border-[#C6C6C6]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100svh-124px)] lg:min-h-[690px]">
+          {/* Left Column — Per-Character Blur Headline + Live Typewriter */}
+          <div className="lg:col-span-6 flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-16 py-12 sm:py-14 lg:py-14 border-b lg:border-b-0 lg:border-r border-[#C6C6C6]">
+            {/* Top Meta Row */}
+            <motion.div
+              initial={{ opacity: 0.001, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: NUANCE_EASE }}
+              className="flex flex-wrap items-center justify-between gap-4"
             >
-              <p className="text-[9px] uppercase font-black tracking-[0.4em] text-white/40">{item.label}</p>
-              <div className="space-y-0 text-white uppercase italic">
-                <p className="text-xl font-black leading-none">{item.val}</p>
-                <p className="text-[11px] font-bold tracking-widest text-[#F2F2EB]/60 ml-[2px]">{item.sub}</p>
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F4F3EE] border border-[#C6C6C6]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2F3131]">
+                  {PROFILE.availability}
+                </span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#5D5F5F]">
+                <MapPin className="w-3.5 h-3.5 text-[#EA6C11]" />
+                <span>{PROFILE.location}</span>
               </div>
             </motion.div>
-          ))}
-        </div>
 
-        {/* Center Portrait with Interactive Tilt */}
-        <div className="col-span-12 lg:col-span-6 flex flex-col items-center order-1 lg:order-2">
-          <motion.div 
-            initial={{ opacity: 0, y: 50, rotateY: 20 }}
-            animate={{ opacity: 1, y: 0, rotateY: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[480px] aspect-[4/5] rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.4)] border border-white/10 group"
-          >
-            <motion.img
-              src="/Janba.png"
-              alt="Janba Gholase"
-              style={{ x: imgX, scale: 1.05 }}
-              className="w-full h-full object-cover"
-            />
-            
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-            
-            {/* Elevated QR Code Container */}
-            <motion.div 
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="absolute top-10 right-10 z-20 bg-white/95 backdrop-blur-xl p-2.5 rounded-3xl shadow-2xl border border-white/20"
+            {/* Centerpiece Per-Character Blur Reveal + Typewriter */}
+            <div className="my-10 lg:my-auto py-4">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="inline-block w-7 h-[1px] bg-[#EA6C11]" />
+                <BlurTextReveal
+                  as="p"
+                  mode="char"
+                  delay={0.05}
+                  stagger={0.018}
+                  duration={0.45}
+                  text="JANBA GHOLASE · SOFTWARE ENGINEER"
+                  className="text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#0F1112]"
+                />
+              </div>
+
+              <h1 className="font-editorial text-[2.95rem] sm:text-[4rem] lg:text-[4.1rem] xl:text-[4.85rem] leading-[1.04] tracking-[-0.03em] text-[#0F1112]">
+                <BlurTextReveal
+                  mode="char"
+                  delay={0.22}
+                  stagger={0.022}
+                  duration={0.5}
+                  text="I engineer software"
+                  className="block"
+                />
+                <span className="block">
+                  <BlurTextReveal
+                    mode="char"
+                    delay={0.62}
+                    stagger={0.022}
+                    duration={0.5}
+                    text="built to "
+                  />
+                  <TypewriterCycle />
+                </span>
+              </h1>
+
+              <BlurTextReveal
+                as="p"
+                mode="word"
+                delay={0.8}
+                stagger={0.03}
+                duration={0.5}
+                text={PROFILE.heroSupporting}
+                className="mt-6 text-[15px] sm:text-[16px] leading-[1.65] text-[#454747] max-w-[500px]"
+              />
+
+              {/* CTA Group with Dual-Arrow Swap */}
+              <motion.div
+                initial={{ opacity: 0.001, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 1.05, ease: NUANCE_EASE }}
+                className="mt-8 flex flex-wrap items-center gap-3"
+              >
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#141414] text-[#FAF9F5] text-[13px] font-semibold tracking-[0.04em] transition-colors duration-200 hover:bg-[#EA6C11]"
+                >
+                  <span>Explore My Work</span>
+                  <DualArrow className="w-4 h-4" />
+                </a>
+
+                <a
+                  href={PROFILE.resumePath}
+                  download="Janba_Gholase_Resume.pdf"
+                  className="group inline-flex items-center gap-2 px-5 py-3.5 bg-[#FAF9F5] border border-[#C6C6C6] text-[#0F1112] text-[13px] font-semibold tracking-[0.04em] transition-colors duration-200 hover:border-[#0F1112] hover:bg-[#F4F3EE]"
+                >
+                  <Download className="w-4 h-4 text-[#EA6C11] transition-transform duration-200 group-hover:translate-y-0.5" />
+                  <span>Download Resume</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 px-3 py-3.5 text-[13px] font-semibold text-[#2F3131] underline underline-offset-4 decoration-[#EA6C11]/70 hover:text-[#EA6C11] transition-colors"
+                >
+                  Contact Me
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Bottom Meta — Social Links & Scroll Cue */}
+            <motion.div
+              initial={{ opacity: 0.001 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.25 }}
+              className="pt-6 border-t border-[#E2E2E2] flex flex-wrap items-center justify-between gap-4"
             >
-              <img src="/qr-code.png" alt="QR" className="w-12 h-12 grayscale group-hover:grayscale-0 transition-all duration-500" />
+              <div className="flex items-center gap-2">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C6C6C6] text-[#2F3131] hover:border-[#141414] hover:bg-[#141414] hover:text-[#FAF9F5] transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C6C6C6] text-[#2F3131] hover:border-[#141414] hover:bg-[#141414] hover:text-[#FAF9F5] transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  aria-label="Send email to Janba Gholase"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C6C6C6] text-[#2F3131] hover:border-[#141414] hover:bg-[#141414] hover:text-[#FAF9F5] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+                <span className="hidden sm:inline-block ml-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#5D5F5F]">
+                  {PROFILE.secondaryTitles}
+                </span>
+              </div>
+
+              <a
+                href="#about"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5D5F5F] hover:text-[#EA6C11] transition-colors group"
+              >
+                <span>Scroll</span>
+                <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </a>
             </motion.div>
+          </div>
 
-            {/* View Projects Floating Badge */}
-            {/* <motion.div 
-              whileHover={{ scale: 1.05 }}
-              className="absolute bottom-10 left-10 z-20"
+          {/* Center + Right Split on Mobile (Portrait left, 3 stacked stats right — matching Nuance mobile!) */}
+          <div className="lg:col-span-6 grid grid-cols-12">
+            {/* Center Column — Portrait Frame */}
+            <motion.div
+              initial={{ opacity: 0.001 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.25, ease: NUANCE_EASE }}
+              className="col-span-7 sm:col-span-8 relative flex flex-col justify-end bg-[#E8E5DE] border-r border-[#C6C6C6] overflow-hidden min-h-[360px] sm:min-h-[480px] lg:min-h-full group"
             >
-               <a href="#projects" className="flex items-center gap-3 bg-white text-black px-6 py-3 rounded-full font-black text-[10px] uppercase tracking-widest shadow-2xl hover:bg-[#7D8161] hover:text-white transition-colors group/btn">
-                  View Works
-                  <ExternalLink className="w-3 h-3 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-               </a>
-            </motion.div> */}
-          </motion.div>
-        </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-4 left-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#0F1112]/45 z-10"
+              >
+                JG / 001
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-4 right-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#EA6C11] z-10"
+              >
+                EST. 2023
+              </span>
 
-        {/* Right Side Labels */}
-        <div className="col-span-12 lg:col-span-3 space-y-24 pt-24 text-left lg:text-right order-3">
-          {[
-            { label: "Tenure", val: "Since 2023", sub: "Based in India" },
-            { label: "Status", val: "Active Build", sub: "Next.js & AI" }
-          ].map((item, i) => (
-            <motion.div 
-              key={item.label}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8 + (i * 0.2), duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-2"
-            >
-              <p className="text-[9px] uppercase font-black tracking-[0.4em] text-white/40">{item.label}</p>
-              <div className="space-y-0 text-white uppercase italic">
-                <p className="text-xl font-black leading-none">{item.val}</p>
-                <p className="text-[11px] font-bold tracking-widest text-[#F2F2EB]/60 mr-[2px]">{item.sub}</p>
+              <div className="relative w-full h-full flex-1">
+                <img
+                  src="/Janba.png"
+                  alt="Portrait of Janba Gholase, Software Engineer"
+                  className="w-full h-full object-cover object-top grayscale-[35%] contrast-[1.05] transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
+                  loading="eager"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#141414]/75 via-[#141414]/25 to-transparent"
+                />
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-2 z-10">
+                <div>
+                  <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.2em] text-[#FAF9F5]/80">
+                    Software Engineer
+                  </p>
+                  <p className="font-editorial text-xl sm:text-2xl leading-tight text-[#FAF9F5]">
+                    Janba Gholase
+                  </p>
+                </div>
+                <span className="h-7 w-7 sm:h-8 sm:w-8 rounded-full border border-[#FAF9F5]/40 flex items-center justify-center text-[#FAF9F5] text-[9px] sm:text-[10px] font-mono">
+                  IN
+                </span>
               </div>
             </motion.div>
-          ))}
+
+            {/* Right Column — 3 Stacked Dynamic Count-Up Stat Cells */}
+            <div className="col-span-5 sm:col-span-4 flex flex-col divide-y divide-[#C6C6C6] bg-[#FAF9F5]">
+              {HERO_COUNTERS.map((stat, idx) => (
+                <motion.div
+                  key={stat.unit}
+                  initial={{ opacity: 0.001 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.35 + idx * 0.12,
+                    ease: NUANCE_EASE,
+                  }}
+                  className="flex-1 flex flex-col justify-between p-4 sm:p-6 transition-colors duration-300 hover:bg-[#F4F3EE]"
+                >
+                  <span className="font-mono text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-[#5D5F5F]">
+                    0{idx + 1}
+                  </span>
+                  <div className="mt-4 lg:mt-0">
+                    <p className="font-editorial text-[2.3rem] sm:text-[3.1rem] xl:text-[3.4rem] leading-none text-[#0F1112]">
+                      <CountUpStat
+                        target={stat.target}
+                        suffix={stat.suffix}
+                        duration={2000}
+                        triggerOnView={false}
+                        accentColor="#EA6C11"
+                      />
+                    </p>
+                    <p className="mt-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F1112]">
+                      {stat.unit}
+                    </p>
+                    <p className="hidden sm:block mt-2 text-[11.5px] leading-[1.45] text-[#5D5F5F]">
+                      {stat.label}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Cinematic Tagline */}
-      <div className="w-full max-w-5xl px-8 lg:px-16 mt-20 mb-32 z-10 text-center">
-        <motion.h2 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-white text-4xl lg:text-6xl font-black tracking-tighter leading-tight"
-        >
-          Engineering <span className="text-white/40">Intelligent</span> Systems <br />
-          & <span className="italic font-serif">AI</span> Powered Solutions.
-        </motion.h2>
+      {/* Exact Nuance Horizontal Skill Marquee Rail (leftward, bordered cells, red-orange dot, continuous on hover!) */}
+      <div
+        aria-label="Core engineering disciplines"
+        className="relative z-10 border-t border-[#C6C6C6] bg-[#FAF9F5] overflow-hidden"
+      >
+        <div className="animate-marquee flex items-stretch">
+          {tickerItems.map((item, i) => (
+            <div
+              key={`${item}-${i}`}
+              className="flex items-center gap-6 px-7 sm:px-9 py-5 border-l border-[#C6C6C6] shrink-0"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block w-2 h-2 rounded-full bg-[#E32E25] shrink-0"
+              />
+              <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#1A1C1C]">
+                {item}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-
     </section>
   );
 }
-
-
